@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #ffffff;
+  color: #111827;
+}
+
+::selection {
+  background: #111827;
+  color: #ffffff;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-muted;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .display {
+    @apply font-sans font-extrabold leading-[1.05] tracking-[-0.02em] text-ink;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-ink px-5 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:bg-muted;
+  }
+
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-ink/20 px-5 py-3 text-[13px] font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white;
+  }
+
+  .btn-deal {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-deal px-5 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#b42318];
+  }
+
+  .field {
+    @apply w-full rounded-card border border-line bg-white px-3 py-2.5 text-[14px] text-ink placeholder:text-muted focus:border-ink focus:outline-none;
+  }
+
+  .link-underline {
+    @apply hover:text-ink hover:underline;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[12px] font-medium text-body;
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}
